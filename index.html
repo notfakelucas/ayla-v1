@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajuda Aí - Ajude a Pequena Ayla</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <style>
+    /* Animação de pulso verde para botões mensais */
+    @keyframes pulseGreen {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 5px 14px rgba(22, 163, 74, 0.30);
+      }
+      50% {
+        transform: scale(1.022);
+        box-shadow: 0 8px 22px rgba(22, 163, 74, 0.52);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 5px 14px rgba(22, 163, 74, 0.30);
+      }
+    }
+
+    /* Botões principais (Única + Mensal) */
+    .cta-dual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-donate-once {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 18px;
+      border: none;
+      border-bottom: 3px solid var(--yellow-hover, #d97706);
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--yellow, #f59e0b) 0%, #eab308 100%);
+      color: #1f2937;
+      font-family: 'Montserrat', inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-donate-once:hover {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+    }
+    .btn-donate-once:active {
+      transform: translateY(1px);
+    }
+
+    .btn-donate-monthly {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 18px;
+      border: none;
+      border-bottom: 3px solid #15803d;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e 0%, var(--green, #16a34a) 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: pulseGreen 1.9s infinite ease-in-out;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .btn-donate-monthly:hover {
+      animation: none;
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-donate-monthly:active {
+      transform: translateY(1px);
+    }
+
+    .badge-recomendado {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--yellow, #f59e0b);
+      color: #1f2937;
+      font-family: 'Inter', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    /* Sticky Footer Compacto (Mensal + Doar Agora + Copiar Pix) */
+    .sticky-footer {
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .sticky-footer-inner {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .sticky-btn-monthly {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 2px solid #15803d;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e 0%, var(--green, #16a34a) 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: pulseGreen 1.9s infinite ease-in-out;
+    }
+    .sticky-btn-monthly .badge-recomendado {
+      top: -8px;
+      right: 14px;
+      font-size: 8.5px;
+      padding: 2px 7px;
+    }
+    .sticky-row-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      width: 100%;
+    }
+    .sticky-btn-once {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border: none;
+      border-bottom: 2px solid var(--yellow-hover, #d97706);
+      border-radius: 999px;
+      background: var(--yellow, #f59e0b);
+      color: #1f2937;
+      font-family: 'Montserrat', inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sticky-btn-pix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Montserrat', inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sticky-btn-pix:hover {
+      background: #f8fafc;
+      border-color: var(--green, #16a34a);
+    }
+
+    /* Abas do Modal (Doação Única / Doar Todo Mês) */
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #4b5563;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-tab-btn.active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .modal-tab-btn.tab-mensal-btn.active {
+      color: var(--green, #16a34a);
+    }
+    .tab-heart-icon {
+      color: #ef4444;
+      flex-shrink: 0;
+    }
+
+    /* Painéis das Abas */
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Grid de Valores Mensais (2 colunas) */
+    .values-grid-monthly {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .val-btn-monthly {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      padding: 14px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: all 0.18s ease;
+    }
+    .val-btn-monthly .val-period {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .val-btn-monthly:hover {
+      border-color: var(--green, #16a34a);
+      background: #f0fdf4;
+    }
+    .val-btn-monthly.selected,
+    .val-btn-monthly.active {
+      border-color: var(--green, #16a34a);
+      background: var(--green-light, #dcfce7);
+      color: var(--green, #15803d);
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.18);
+    }
+    .badge-mais-escolhido {
+      position: absolute;
+      top: -9px;
+      right: 8px;
+      background: #f59e0b;
+      color: #1f2937;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Detalhes do Formulário Mensal */
+    .req-star {
+      color: #dc2626;
+      font-weight: 700;
+    }
+    .opt-tag {
+      font-weight: 400;
+      font-size: 12px;
+      color: #6b7280;
+      margin-left: 4px;
+    }
+    .field-helper {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+  </style>
+  
+  <script src="https://painel.ajudaaioficial.org/hu.js" data-hu="px_2ezz65irha" async></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="menu-btn" onclick="openDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="header-logo">
+      <img src="imagens/logosemfundo.png" alt="Ajuda Aí" class="header-logo-img">
+    </div>
+    <button class="share-btn" onclick="shareStory()" aria-label="Compartilhar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <img src="imagens/logosemfundo.png" alt="Ajuda Aí" style="height:28px;width:auto;object-fit:contain;">
+    <div class="drawer-close" onclick="closeDrawer()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </div>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#story"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>A História</a>
+    <a href="#fotos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Fotos</a>
+    <a href="#impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Impacto da Doação</a>
+    <a href="#pix"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.917 11.71a2.046 2.046 0 01-1.454-.602l-2.1-2.1a.4.4 0 00-.551 0l-2.108 2.108a2.044 2.044 0 01-1.454.602h-.414l2.66 2.66c.83.83 2.177.83 3.007 0l2.667-2.668h-.253zM4.25 4.282c.55 0 1.066.214 1.454.602l2.108 2.108a.39.39 0 00.552 0l2.1-2.1a2.044 2.044 0 011.453-.602h.253L9.503 1.623a2.127 2.127 0 00-3.007 0l-2.66 2.66h.414zm10.127 2.214l-1.612-1.612a.307.307 0 01-.114.023h-.733c-.379 0-.75.154-1.017.422l-2.1 2.1a1.005 1.005 0 01-1.425 0L5.268 5.32a1.448 1.448 0 00-1.018-.422h-.9a.306.306 0 01-.109-.021L1.623 6.496c-.83.83-.83 2.177 0 3.008l1.618 1.618a.305.305 0 01.108-.022h.901c.38 0 .75-.153 1.018-.421L7.375 8.57a1.034 1.034 0 011.426 0l2.1 2.1c.267.268.638.421 1.017.421h.733c.04 0 .079.01.114.024l1.612-1.612c.83-.83.83-2.178 0-3.008z"/></svg>Pix Direto</a>
+    <a href="#faq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>Perguntas Frequentes</a>
+  </nav>
+  <div class="drawer-footer-trust">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--success)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+    Plataforma verificada e segura
+  </div>
+</div>
+
+<div class="smart-grid">
+
+  <main class="main-col">
+    <section class="hero-card" id="heroAnchor">
+      <div class="hero-badges">
+        <span class="badge-cat"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Saúde & Família</span>
+        <span class="badge-loc" style="display:inline-flex; align-items:center; gap:4px; background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg> Urgente</span>
+      </div>
+      <h1 class="hero-title">Uma mãe desesperada. Uma menina que depende de aparelhos para viver. Ajude a proteger a vida da pequena Ayla.</h1>
+      
+      <div class="video-wrapper">
+        <!-- KKS: Ajuda Ai / Ayla -->
+        <kks-player embed="vid_9a2bfeb30a4d9140323925ab" style="display:block;margin:0 auto;width:100%"></kks-player>
+        <script defer src="https://kksapps.com.br/videos/public/embed.js?v=1788190440"></script>
+      </div>
+    </section>
+
+    <!-- WIDGET DA CAMPANHA (Mobile First) -->
+    <div class="campaign-widget mobile-only">
+      <div class="meta-card">
+        <div class="meta-header">
+          <div><span class="meta-label">Meta de Arrecadação</span><div class="meta-amount">R$ 140.000</div></div>
+          <div class="meta-percent progress-text">5%</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill fill-anim" style="width: 5%;"></div></div>
+      </div>
+      <div class="hero-cta-wrap">
+        <div class="cta-dual-stack">
+          <button type="button" class="btn-donate-once" onclick="openModalTab('unica')">
+            QUERO AJUDAR AGORA
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <button type="button" class="btn-donate-monthly" onclick="openModalTab('mensal')">
+            <span class="badge-recomendado">Recomendado</span>
+            QUERO AJUDAR MENSALMENTE
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+        <div class="share-row">
+          <button class="btn-share" onclick="shareStory()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg> Compartilhar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- História -->
+    <section class="content-card" id="story">
+      <div class="section-label">
+        <div class="section-label-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h2>A Luta pela Vida da Ayla</h2>
+      </div>
+      <img src="imagens/27.png" alt="Ayla" class="story-img">
+      <div class="story-text">
+        <p>Minha filha <strong>Ayla tem paralisia cerebral grau 5</strong> e depende diretamente de aparelhos para continuar vivendo.</p>
+        <p>Se faltar energia por <strong>apenas 6 minutos</strong>, minha filha entra em parada cardíaca. Eu vivo com esse medo dilacerante todos os dias e noites.</p>
+        <p>Durante as crises severas, a Ayla se debate e bate a cabecinha nas grades da cama hospitalar. Sem condições financeiras de adquirir uma proteção acolchoada adequada, precisamos improvisar com pedaços de espuma para evitar que ela se machuque com gravidade.</p>
+        <p>Hoje, venho pedir socorro porque cheguei a um ponto em que já não sei mais o que fazer. Minha filha necessita urgentemente de um <strong>gerador de energia potente</strong>, medicamentos contínuos, cilindros de oxigênio de reserva, fraldas especiais e um exame crucial que custa <strong>mais de R$ 15 mil</strong>.</p>
+        <p>Somando todas essas necessidades emergenciais e os cuidados diários de UTI domiciliar, os custos chegam a aproximadamente <strong>R$ 140 mil</strong>. É um valor completamente fora das nossas possibilidades financeiras.</p>
+        <div class="quote-box">
+          <strong>"Chegamos ao nosso limite financeiro. Eu só quero conseguir oferecer à minha filha os cuidados e a segurança que ela tanto precisa para sobreviver. Por favor, se você puder doar qualquer valor, ajude a minha Ayla. Sua contribuição faz uma diferença enorme." — Mãe da Ayla.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pix -->
+    <div class="pix-card" id="pix">
+      <div class="pix-card-head">
+        <div class="pix-logo-circle"><svg xmlns="http://www.w3.org/2000/svg" fill="white" width="20" height="20" viewBox="0 0 16 16"><path d="M11.917 11.71a2.046 2.046 0 01-1.454-.602l-2.1-2.1a.4.4 0 00-.551 0l-2.108 2.108a2.044 2.044 0 01-1.454.602h-.414l2.66 2.66c.83.83 2.177.83 3.007 0l2.667-2.668h-.253zM4.25 4.282c.55 0 1.066.214 1.454.602l2.108 2.108a.39.39 0 00.552 0l2.1-2.1a2.044 2.044 0 011.453-.602h.253L9.503 1.623a2.127 2.127 0 00-3.007 0l-2.66 2.66h.414zm10.127 2.214l-1.612-1.612a.307.307 0 01-.114.023h-.733c-.379 0-.75.154-1.017.422l-2.1 2.1a1.005 1.005 0 01-1.425 0L5.268 5.32a1.448 1.448 0 00-1.018-.422h-.9a.306.306 0 01-.109-.021L1.623 6.496c-.83.83-.83 2.177 0 3.008l1.618 1.618a.305.305 0 01.108-.022h.901c.38 0 .75-.153 1.018-.421L7.375 8.57a1.034 1.034 0 011.426 0l2.1 2.1c.267.268.638.421 1.017.421h.733c.04 0 .079.01.114.024l1.612-1.612c.83-.83.83-2.178 0-3.008z"/></svg></div>
+        <div>
+          <div class="pix-card-title">Doe via Pix</div>
+          <div class="pix-card-sub">Chave vinculada à conta oficial de arrecadação</div>
+        </div>
+      </div>
+      <div class="pix-copy-box">
+        <input class="pix-key-text" id="pixKey" value="doar@ajudayla.org" readonly>
+        <button class="pix-copy-btn" onclick="copyPixKey()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar</button>
+      </div>
+      <div class="pix-recipient">Recebedor: <strong>AJUDA.AI DOACOES</strong></div>
+      <div class="pix-steps-list">
+        <div class="pix-step"><div class="pix-step-num">1</div><div class="pix-step-text">Copie a chave acima clicando em <strong>Copiar</strong></div></div>
+        <div class="pix-step"><div class="pix-step-num">2</div><div class="pix-step-text">Abra o app do seu banco → <strong>Pix → Pagar → Colar chave</strong></div></div>
+        <div class="pix-step"><div class="pix-step-num">3</div><div class="pix-step-text">Confirme o recebedor e finalize — <strong>simples e direto!</strong></div></div>
+      </div>
+    </div>
+
+    <!-- Impacto -->
+    <div class="content-card" id="donors">
+      <div class="section-label">
+        <div class="section-label-icon" style="background: var(--yellow-light); color: var(--yellow-hover);"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+        <h2>Impacto da sua doação</h2>
+      </div>
+      <div class="impact-donation-list">
+        <button type="button" class="impact-card-btn" onclick="openModalWithValue(25)"><span class="impact-badge-val">R$ 25</span><span class="impact-badge-desc">Ajuda na compra de espumas e proteções para as grades da cama</span></button>
+        <button type="button" class="impact-card-btn" onclick="openModalWithValue(50)"><span class="impact-badge-val">R$ 50</span><span class="impact-badge-desc">Garante fraldas especiais e insumos de higiene hospitalar</span></button>
+        <button type="button" class="impact-card-btn" onclick="openModalWithValue(100)"><span class="impact-badge-val">R$ 100</span><span class="impact-badge-desc">Auxilia na recarga e manutenção dos cilindros de oxigênio de suporte</span></button>
+        <button type="button" class="impact-card-btn" onclick="openModalWithValue(200)"><span class="impact-badge-val">R$ 200</span><span class="impact-badge-desc">Contribui para medicamentos contínuos e controle das crises</span></button>
+        <button type="button" class="impact-card-btn" onclick="openModalWithValue(500)"><span class="impact-badge-val">R$ 500</span><span class="impact-badge-desc">Ajuda diretamente no fundo do gerador de energia e do exame genético de R$ 15 mil</span></button>
+      </div>
+    </div>
+
+    <!-- Para Onde Vai -->
+    <div class="content-card" id="impact">
+      <div class="section-label">
+        <div class="section-label-icon" style="background:var(--yellow-light); color:var(--yellow-hover);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h2>Para onde vai sua doação</h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-item neg">
+          <div class="impact-icon neg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+          <div class="impact-text"><strong>Sem você</strong>, a queda de energia por 6 minutos pode levar a Ayla a uma parada cardíaca fatal.</div>
+        </div>
+        <div class="impact-item neg">
+          <div class="impact-icon neg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+          <div class="impact-text"><strong>Sem você</strong>, ela continua sem proteções nas grades, correndo risco de graves traumas nas crises.</div>
+        </div>
+        <div class="impact-item pos">
+          <div class="impact-icon pos"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="impact-text"><strong>Com você</strong>, compramos o gerador de segurança, cilindros e garantimos o exame de R$ 15 mil.</div>
+        </div>
+        <div class="impact-item pos">
+          <div class="impact-icon pos"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="impact-text"><strong>Com você</strong>, a mãe da Ayla poderá respirar aliviada sabendo que a filha tem tudo para continuar viva.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="content-card" id="faq">
+      <div class="section-label">
+        <div class="section-label-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">A doação é 100% segura?<svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer">Sim! Todas as doações são processadas com criptografia e passam por verificação rigorosa antes de serem destinadas à família da Ayla.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Existe valor mínimo para doar?<svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer">Não! Toda quantia salva vidas. Doações a partir de R$ 5 somam forças para adquirir os aparelhos e o gerador vital.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Como acompanho a prestação de contas?<svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer">A família da Ayla disponibiliza fotos, notas fiscais da compra do gerador, recibos de remédios e relatórios nas redes sociais.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Posso doar por cartão de crédito ou boleto?<svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer">Priorizamos o Pix pela rapidez e por não descontar altas taxas bancárias, garantindo o socorro imediato à criança.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="sidebar-col">
+    <!-- WIDGET DA CAMPANHA (Desktop Only) -->
+    <div class="campaign-widget desktop-only">
+      <div class="meta-card">
+        <div class="meta-header">
+          <div><span class="meta-label">Meta de Arrecadação</span><div class="meta-amount">R$ 140.000</div></div>
+          <div class="meta-percent progress-text">5%</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill fill-anim" style="width: 5%;"></div></div>
+      </div>
+      <div class="hero-cta-wrap">
+        <div class="cta-dual-stack">
+          <button type="button" class="btn-donate-once" onclick="openModalTab('unica')">
+            QUERO AJUDAR AGORA
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <button type="button" class="btn-donate-monthly" onclick="openModalTab('mensal')">
+            <span class="badge-recomendado">Recomendado</span>
+            QUERO AJUDAR MENSALMENTE
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transparência e Segurança -->
+    <div class="content-card">
+      <div class="section-label">
+        <div class="section-label-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <h2>Segurança e Transparência</h2>
+      </div>
+      <div class="org-card-full">
+        <div class="org-col"><div class="org-col-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></div><div><div class="org-col-label">Recebedor</div><div class="org-col-value">Ajuda Aí Doações</div></div></div>
+        <div class="org-sep"></div>
+        <div class="org-col"><div class="org-col-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 1.5L18.5 9H13V3.5z"/></svg></div><div><div class="org-col-label">Campanha</div><div class="org-col-value">#ID-2026-AYLA</div></div></div>
+        <div class="org-verified-bar"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Campanha Verificada pelo Ajuda Aí</div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item"><div class="trust-item-icon" style="background:var(--green-light);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><strong>100% Seguro</strong><span>Doação criptografada</span></div>
+        <div class="trust-item"><div class="trust-item-icon" style="background:var(--green-light);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><strong>Transparência</strong><span>Relatórios médicos e notas</span></div>
+      </div>
+    </div>
+
+    <!-- Redes Sociais -->
+    <div class="content-card" id="social-media">
+      <div class="section-label">
+        <div class="section-label-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+        <h2>Acompanhe Oficialmente</h2>
+      </div>
+      <div class="socials-grid">
+        <a href="https://www.instagram.com/oficialajudaai/" target="_blank" class="social-card instagram">
+          <div class="social-card-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+          <div class="social-card-info"><span class="social-card-name">Instagram</span><span class="social-card-action">Seguir perfil</span></div>
+        </a>
+        <a href="https://www.youtube.com/@oficialajudaai" target="_blank" class="social-card youtube">
+          <div class="social-card-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+          <div class="social-card-info"><span class="social-card-name">YouTube</span><span class="social-card-action">Inscrever-se</span></div>
+        </a>
+        <a href="https://www.tiktok.com/@oficialajudaai" target="_blank" class="social-card tiktok">
+          <div class="social-card-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 2.89 3.5 2.75 1.5-.04 2.87-.99 3.37-2.39.26-.64.33-1.35.32-2.04.03-4.83.01-9.66.02-14.49z"/></svg></div>
+          <div class="social-card-info"><span class="social-card-name">TikTok</span><span class="social-card-action">Acompanhar</span></div>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61593667335344" target="_blank" class="social-card facebook">
+          <div class="social-card-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+          <div class="social-card-info"><span class="social-card-name">Facebook</span><span class="social-card-action">Curtir página</span></div>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <img src="imagens/logosemfundo.png" alt="Ajuda Aí" class="site-footer-logo-img">
+  <div class="site-footer-tag">Ajuda Aí - Fazendo a diferença</div>
+  <div class="site-footer-socials">
+    <a class="social-btn" href="https://www.instagram.com/oficialajudaai/" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61593667335344" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    <a class="social-btn" href="https://wa.me/5513981111035" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  </div>
+  <div class="footer-policy-links">
+    <button class="footer-policy-btn" onclick="openPolicy('privacidade')">Política de Privacidade</button>
+    <span class="footer-policy-sep">·</span>
+    <button class="footer-policy-btn" onclick="openPolicy('termos')">Termos de Uso</button>
+    <span class="footer-policy-sep">·</span>
+    <button class="footer-policy-btn" onclick="openPolicy('doacao')">Política de Doação</button>
+  </div>
+  <div class="site-footer-divider"></div>
+  <div class="cnpj-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="rgba(255,255,255,.35)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> CNPJ 62.886.425/0001-05</div>
+  <div class="site-footer-copy">© 2026 Ajuda Aí · Todos os direitos reservados</div>
+</footer>
+
+<!-- STICKY FOOTER COMPACTO -->
+<div class="sticky-footer" id="stickyFooter">
+  <div class="sticky-footer-inner">
+    <button type="button" class="sticky-btn-monthly" onclick="openModalTab('mensal')">
+      <span class="badge-recomendado">Recomendado</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 17.5l-1.9-1.7a1.5 1.5 0 012.1-2.1l-.2.2.2-.2a1.5 1.5 0 012.1 2.1L12 17.5z" fill="currentColor" stroke="none"/></svg>
+      QUERO AJUDAR TODO MÊS
+    </button>
+    <div class="sticky-row-bottom">
+      <button type="button" class="sticky-btn-once" onclick="openModalTab('unica')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        DOAR AGORA
+      </button>
+      <button type="button" class="sticky-btn-pix" onclick="copyPixKey()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        COPIAR PIX
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span class="toast-text">Chave Pix copiada! Cole no seu banco 💚</span>
+</div>
+
+<!-- MODAL DE DOAÇÃO -->
+<div class="modal-overlay" id="donationModal" onclick="handleModalOverlayClick(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-sheet-inner">
+      
+      <!-- PASSO 1: SELEÇÃO DE VALOR (ABAS ÚNICA E TODO MÊS) -->
+      <div class="modal-step active" id="step1">
+        <div class="modal-head-grid">
+          <div class="head-icon-title">
+            <div class="heart-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h2>Qual valor deseja doar?</h2>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Abas -->
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="modal-tab-btn active" id="tabUnicaBtn" onclick="switchDonationTab('unica')" role="tab" aria-selected="true">
+              Doação Única
+            </button>
+            <button type="button" class="modal-tab-btn tab-mensal-btn" id="tabMensalBtn" onclick="switchDonationTab('mensal')" role="tab" aria-selected="false">
+              <svg class="tab-heart-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              Doar Todo Mês
+            </button>
+          </div>
+
+          <!-- CONTEÚDO ABA 1: DOAÇÃO ÚNICA -->
+          <div class="tab-pane active" id="paneUnica">
+            <div class="values-grid">
+              <button type="button" class="val-btn" onclick="selectVal(25,this)">R$ 25</button>
+              <button type="button" class="val-btn popular" onclick="selectVal(30,this)">R$ 30</button>
+              <button type="button" class="val-btn" onclick="selectVal(50,this)">R$ 50</button>
+              <button type="button" class="val-btn" onclick="selectVal(100,this)">R$ 100</button>
+              <button type="button" class="val-btn" onclick="selectVal(150,this)">R$ 150</button>
+              <button type="button" class="val-btn" onclick="selectVal(200,this)">R$ 200</button>
+              <button type="button" class="val-btn" onclick="selectVal(250,this)">R$ 250</button>
+              <button type="button" class="val-btn" onclick="selectVal(500,this)">R$ 500</button>
+              <button type="button" class="val-btn" onclick="selectVal(1000,this)">R$ 1.000</button>
+            </div>
+            
+            <div class="custom-label">Ou o que o seu coração mandar ❤️:</div>
+            <div class="custom-input-wrap">
+              <span class="currency-tag">R$</span>
+              <input type="number" id="customAmt" placeholder="Valor livre (ex: 15 reais)" min="15" oninput="clearValBtns()">
+            </div>
+          </div>
+
+          <!-- CONTEÚDO ABA 2: DOAR TODO MÊS (RECORRENTE) -->
+          <div class="tab-pane" id="paneMensal">
+            <div class="values-grid-monthly">
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(20,this)">R$ 20<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(30,this)">R$ 30<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly popular-monthly" onclick="selectMonthlyVal(50,this)">
+                <span class="badge-mais-escolhido">Mais escolhido</span>
+                R$ 50<span class="val-period">/mês</span>
+              </button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(75,this)">R$ 75<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(100,this)">R$ 100<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(150,this)">R$ 150<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(200,this)">R$ 200<span class="val-period">/mês</span></button>
+              <button type="button" class="val-btn-monthly" onclick="selectMonthlyVal(300,this)">R$ 300<span class="val-period">/mês</span></button>
+            </div>
+
+            <div class="custom-label">Ou digite outro valor</div>
+            <div class="custom-input-wrap">
+              <span class="currency-tag">R$</span>
+              <input type="number" id="customAmtMonthly" placeholder="0,00" min="15" oninput="clearMonthlyValBtns()">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-donate-modal" onclick="goStep2Direct()">CONTINUAR <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <div class="modal-safe"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--success)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Pagamento 100% seguro e verificado</div>
+        </div>
+      </div>
+      
+      <!-- PASSO 2A: DADOS (DOAÇÃO ÚNICA) -->
+      <div class="modal-step" id="step2Unica">
+        <div class="modal-head-grid-step2">
+          <button type="button" class="step-back" onclick="goStep1()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Voltar</button>
+          <h2>Complete seus dados</h2>
+          <button type="button" class="modal-close-btn" onclick="closeModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="doando-text">Doando <strong id="chipUnica">R$ 0,00</strong></div>
+          
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" class="form-input" id="nameUnica" placeholder="Seu nome completo">
+            <label class="anon-row"><input type="checkbox" id="anonCheck" onchange="toggleAnon()"><span>Quero doar anonimamente</span></label>
+          </div>
+          
+          <div class="form-group">
+            <label>WhatsApp (opcional)</label>
+            <input type="tel" class="form-input" id="phoneUnica" placeholder="(00) 00000-0000" maxlength="15">
+          </div>
+          
+          <div class="turbine-card" id="turbineCard" onclick="toggleTurbine(event)">
+            <input type="checkbox" id="turbineCheck">
+            <div class="turbine-text">
+              <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--yellow)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Ajude com os custos da sua doação</strong>
+              <p>Cubra os custos operacionais de R$ 4,99 e garanta que sua doação chegue 100% para os cuidados da Ayla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-donate-modal" onclick="submitDonation()"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.917 11.71a2.046 2.046 0 01-1.454-.602l-2.1-2.1a.4.4 0 00-.551 0l-2.108 2.108a2.044 2.044 0 01-1.454.602h-.414l2.66 2.66c.83.83 2.177.83 3.007 0l2.667-2.668h-.253zM4.25 4.282c.55 0 1.066.214 1.454.602l2.108 2.108a.39.39 0 00.552 0l2.1-2.1a2.044 2.044 0 011.453-.602h.253L9.503 1.623a2.127 2.127 0 00-3.007 0l-2.66 2.66h.414zm10.127 2.214l-1.612-1.612a.307.307 0 01-.114.023h-.733c-.379 0-.75.154-1.017.422l-2.1 2.1a1.005 1.005 0 01-1.425 0L5.268 5.32a1.448 1.448 0 00-1.018-.422h-.9a.306.306 0 01-.109-.021L1.623 6.496c-.83.83-.83 2.177 0 3.008l1.618 1.618a.305.305 0 01.108-.022h.901c.38 0 .75-.153 1.018-.421L7.375 8.57a1.034 1.034 0 011.426 0l2.1 2.1c.267.268.638.421 1.017.421h.733c.04 0 .079.01.114.024l1.612-1.612c.83-.83.83-2.178 0-3.008z"/></svg> GERAR PIX AGORA</button>
+          <div class="modal-safe"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--success)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Pagamento 100% seguro e verificado</div>
+        </div>
+      </div>
+
+      <!-- PASSO 2B: DADOS (DOAÇÃO MENSAL / PIX RECORRENTE) -->
+      <div class="modal-step" id="step2Mensal">
+        <div class="modal-head-grid-step2">
+          <button type="button" class="step-back" onclick="goStep1()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Voltar</button>
+          <h2>Complete seus dados</h2>
+          <button type="button" class="modal-close-btn" onclick="closeModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="doando-text">Doando <strong id="chipMensal">R$ 0,00/mês</strong></div>
+
+          <div class="form-group">
+            <label for="nameMensal">Nome completo <span class="req-star">*</span></label>
+            <input type="text" class="form-input" id="nameMensal" placeholder="Seu nome completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cpfMensal">CPF <span class="req-star">*</span></label>
+            <input type="text" class="form-input" id="cpfMensal" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required>
+            <span class="field-helper">Pedido pelo banco para autorizar o Pix recorrente com segurança.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="emailMensal">E-mail <span class="opt-tag">opcional</span></label>
+            <input type="email" class="form-input" id="emailMensal" placeholder="seu@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phoneMensal">WhatsApp <span class="opt-tag">opcional</span></label>
+            <input type="tel" class="form-input" id="phoneMensal" placeholder="(00) 00000-0000" maxlength="15">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-donate-modal" onclick="submitMonthlyDonation()"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.917 11.71a2.046 2.046 0 01-1.454-.602l-2.1-2.1a.4.4 0 00-.551 0l-2.108 2.108a2.044 2.044 0 01-1.454.602h-.414l2.66 2.66c.83.83 2.177.83 3.007 0l2.667-2.668h-.253zM4.25 4.282c.55 0 1.066.214 1.454.602l2.108 2.108a.39.39 0 00.552 0l2.1-2.1a2.044 2.044 0 011.453-.602h.253L9.503 1.623a2.127 2.127 0 00-3.007 0l-2.66 2.66h.414zm10.127 2.214l-1.612-1.612a.307.307 0 01-.114.023h-.733c-.379 0-.75.154-1.017.422l-2.1 2.1a1.005 1.005 0 01-1.425 0L5.268 5.32a1.448 1.448 0 00-1.018-.422h-.9a.306.306 0 01-.109-.021L1.623 6.496c-.83.83-.83 2.177 0 3.008l1.618 1.618a.305.305 0 01.108-.022h.901c.38 0 .75-.153 1.018-.421L7.375 8.57a1.034 1.034 0 011.426 0l2.1 2.1c.267.268.638.421 1.017.421h.733c.04 0 .079.01.114.024l1.612-1.612c.83-.83.83-2.178 0-3.008z"/></svg> GERAR PIX RECORRENTE</button>
+          <div class="modal-safe"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--success)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Pagamento 100% seguro e verificado</div>
+        </div>
+      </div>
+      
+      <div class="modal-loading" id="modalLoading">
+        <div class="spinner"></div>
+        <h3>Gerando sua contribuição…</h3>
+        <p>Aguarde, estamos preparando<br>o Pix pra você com muito carinho 💚</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="policy-overlay" id="policyOverlay" onclick="closePolicyIfOutside(event)">
+  <div class="policy-modal">
+    <div class="policy-modal-header">
+      <h2 class="policy-modal-title" id="policyTitle"></h2>
+      <button class="policy-close-btn" onclick="closePolicy()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="policy-modal-body" id="policyBody"></div>
+    <div class="policy-modal-footer">
+      <button class="policy-close-main-btn" onclick="closePolicy()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=20261217b" defer></script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    // Abre o modal diretamente na aba escolhida ('unica' ou 'mensal')
+    window.openModalTab = function (tab) {
+      if (typeof openModal === 'function') {
+        openModal();
+      } else {
+        var modal = document.getElementById('donationModal');
+        if (modal) modal.classList.add('open', 'active');
+      }
+      if (typeof switchDonationTab === 'function') {
+        switchDonationTab(tab);
+      } else {
+        var isMensal = tab === 'mensal';
+        var tabUnica = document.getElementById('tabUnicaBtn');
+        var tabMensal = document.getElementById('tabMensalBtn');
+        var paneUnica = document.getElementById('paneUnica');
+        var paneMensal = document.getElementById('paneMensal');
+        if (tabUnica) { tabUnica.classList.toggle('active', !isMensal); tabUnica.setAttribute('aria-selected', String(!isMensal)); }
+        if (tabMensal) { tabMensal.classList.toggle('active', isMensal); tabMensal.setAttribute('aria-selected', String(isMensal)); }
+        if (paneUnica) paneUnica.classList.toggle('active', !isMensal);
+        if (paneMensal) paneMensal.classList.toggle('active', isMensal);
+      }
+    };
+
+    // Avança do Passo 1 direto para o Passo 2 (Única ou Mensal), sem pop-up de upsell
+    window.goStep2Direct = function () {
+      var isMensal = document.getElementById('tabMensalBtn') && document.getElementById('tabMensalBtn').classList.contains('active');
+
+      // Se a função continueOneTimeFromUpsell existir no script.js (página 1), usamos ela na aba única para pular o upsell
+      if (!isMensal && typeof continueOneTimeFromUpsell === 'function') {
+        var customInput = document.getElementById('customAmt');
+        var customVal = customInput && customInput.value ? parseFloat(customInput.value) : 0;
+        var activeBtn = document.querySelector('#paneUnica .val-btn.selected, #paneUnica .val-btn.active');
+        if (!activeBtn && (!customVal || customVal < 10)) {
+          alert('Por favor, selecione ou digite um valor a partir de R$ 15.');
+          return;
+        }
+        continueOneTimeFromUpsell();
+        return;
+      }
+
+      // Na aba mensal ou quando script.js não possui upsell, usa goStep2() normalmente
+      if (typeof goStep2 === 'function') {
+        goStep2();
+      }
+    };
+  });
+</script>
+
+</body>
+</html>
