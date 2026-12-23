@@ -1,16 +1,16 @@
-# Ajuda Ai - Campanha Ayla
+# Ajuda Aí - Campaña Ayla
 
-Landing page da campanha de arrecadacao para a pequena Ayla.
+Landing page de la campaña de recaudación para la pequeña Ayla.
 
-## Estrutura
+## Estructura
 
 ```
-index.html        - Pagina principal
+index.html        - Página principal
 style.css         - Estilos
-script.js         - Logica e interacoes
-imagens/          - Assets visuais
+script.js         - Lógica e interacciones
+imagens/          - Recursos visuales
 ```
 
-## Como usar
+## Cómo usar
 
-Abra `index.html` no navegador ou suba em qualquer hospedagem estatica (Vercel, Netlify, GitHub Pages, etc).
+Abre `index.html` en el navegador o súbelo a cualquier hosting estático (Vercel, Netlify, GitHub Pages, etc.).

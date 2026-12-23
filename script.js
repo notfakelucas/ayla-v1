@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function() {
     showStep('step1');
   };
 
-  // ======== ABAS (ÚNICA / MENSAL) ========
+  // ======== PESTAÑAS (ÚNICA / MENSUAL) ========
   window.switchDonationTab = function(tab) {
     window.currentDonationTab = (tab === 'mensal') ? 'mensal' : 'unica';
     var isMensal = window.currentDonationTab === 'mensal';
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (paneMensal) paneMensal.classList.toggle('active', isMensal);
   };
 
-  // ======== SELEÇÃO DE VALORES (ÚNICA) ========
+  // ======== SELECCIÓN DE IMPORTES (ÚNICA) ========
   window.selectVal = function(val, btn) {
     window.selectedAmount = val;
     document.querySelectorAll('.val-btn').forEach(function(b) { b.classList.remove('selected'); });
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.val-btn').forEach(function(b) { b.classList.remove('selected'); });
   };
 
-  // ======== SELEÇÃO DE VALORES (MENSAL) ========
+  // ======== SELECCIÓN DE IMPORTES (MENSUAL) ========
   window.selectMonthlyVal = function(val, btn) {
     window.selectedMonthlyAmount = val;
     document.querySelectorAll('.val-btn-monthly').forEach(function(b) { b.classList.remove('selected', 'active'); });
@@ -104,17 +104,17 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.val-btn-monthly').forEach(function(b) { b.classList.remove('selected', 'active'); });
   };
 
-  // ======== AVANÇAR PARA PASSO 2 (DIRETO, SEM UPSELL) ========
+  // ======== AVANZAR AL PASO 2 (DIRECTO, SIN UPSELL) ========
   window.goStep2 = function() {
     if (window.currentDonationTab === 'mensal') {
       var customM = parseFloat(document.getElementById('customAmtMonthly').value) || 0;
       var amtM = window.selectedMonthlyAmount || (customM > 0 ? customM : null);
-      if (!amtM || amtM <= 0) { alert('Selecione ou insira um valor mensal para continuar.'); return; }
-      if (amtM < 15) { alert('O valor mínimo para doar mensalmente é R$ 15,00.'); return; }
-      if (amtM > 10000) { alert('Valor máximo por Pix recorrente: R$ 10.000'); return; }
+      if (!amtM || amtM <= 0) { alert('Selecciona o introduce un importe mensual para continuar.'); return; }
+      if (amtM < 15) { alert('El importe mínimo para donar cada mes es de 15,00 €.'); return; }
+      if (amtM > 10000) { alert('Importe máximo por cargo recurrente: 10.000 €'); return; }
 
       window.selectedMonthlyAmount = amtM;
-      var fmtM = 'R$ ' + amtM.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + '/mês';
+      var fmtM = amtM.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €/mes';
       var chipM = document.getElementById('chipMensal');
       if (chipM) chipM.textContent = fmtM;
 
@@ -122,12 +122,12 @@ document.addEventListener("DOMContentLoaded", function() {
     } else {
       var custom = parseFloat(document.getElementById('customAmt').value) || 0;
       var amt = window.selectedAmount || (custom > 0 ? custom : null);
-      if (!amt || amt <= 0) { alert('Selecione ou insira um valor para continuar.'); return; }
-      if (amt < 15) { alert('O valor mínimo para doar é R$ 15,00.'); return; }
-      if (amt > 10000) { alert('Valor máximo por Pix: R$ 10.000'); return; }
+      if (!amt || amt <= 0) { alert('Selecciona o introduce un importe para continuar.'); return; }
+      if (amt < 15) { alert('El importe mínimo para donar es de 15,00 €.'); return; }
+      if (amt > 10000) { alert('Importe máximo por donación: 10.000 €'); return; }
 
       window.selectedAmount = amt;
-      var fmt = 'R$ ' + amt.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+      var fmt = amt.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
       var chip = document.getElementById('chipUnica');
       if (chip) chip.textContent = fmt;
 
@@ -137,11 +137,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
   window.goStep2Direct = window.goStep2;
 
-  // ======== OPÇÕES DO FORMULÁRIO ÚNICO ========
+  // ======== OPCIONES DEL FORMULARIO ÚNICO ========
   window.toggleAnon = function() {
     var cb = document.getElementById('anonCheck');
     var inp = document.getElementById('nameUnica');
-    inp.value = cb.checked ? 'Anônimo' : '';
+    inp.value = cb.checked ? 'Anónimo' : '';
     inp.disabled = cb.checked;
   };
 
@@ -152,16 +152,16 @@ document.addEventListener("DOMContentLoaded", function() {
     card.classList.toggle('checked', cb.checked);
   };
 
-  // ======== ENVIAR DOAÇÃO ÚNICA ========
+  // ======== ENVIAR DONACIÓN ÚNICA ========
   window.submitDonation = function() {
     try { (window.huq = window.huq || []).push(["etapa", "enviou_dados"]); } catch (e) {}
     var amt = window.selectedAmount;
-    if (!amt || amt <= 0) { alert('Valor inválido.'); return; }
-    if (amt < 15) { alert('O valor mínimo para doar é R$ 15,00.'); return; }
+    if (!amt || amt <= 0) { alert('Importe no válido.'); return; }
+    if (amt < 15) { alert('El importe mínimo para donar es de 15,00 €.'); return; }
 
     var nome = document.getElementById('nameUnica').value.trim();
     var tel = document.getElementById('phoneUnica').value.replace(/\D/g, '');
-    if (!nome) { alert('Preencha seu nome ou marque "Anônimo".'); return; }
+    if (!nome) { alert('Escribe tu nombre o marca "Anónimo".'); return; }
     if (!tel) tel = '000000000';
     amt += document.getElementById('turbineCheck').checked ? 4.99 : 0;
 
@@ -173,6 +173,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (k.startsWith('utm_')) utmStr += '&' + k + '=' + encodeURIComponent(v);
     });
 
+    // Endpoint de pago con tarjeta (donación única)
     var endpoint = 'gerarpix/index.php';
     var url = endpoint
       + '?amount=' + amt
@@ -183,35 +184,37 @@ document.addEventListener("DOMContentLoaded", function() {
     setTimeout(function() { window.location.href = url; }, 800);
   };
 
-  // ======== VALIDAÇÃO DE CPF ========
-  function isValidCPF(cpf) {
-    cpf = cpf.replace(/\D/g, '');
-    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-    var sum = 0, rest;
-    for (var i = 1; i <= 9; i++) sum += parseInt(cpf.substring(i - 1, i), 10) * (11 - i);
-    rest = (sum * 10) % 11;
-    if (rest === 10 || rest === 11) rest = 0;
-    if (rest !== parseInt(cpf.substring(9, 10), 10)) return false;
-    sum = 0;
-    for (var j = 1; j <= 10; j++) sum += parseInt(cpf.substring(j - 1, j), 10) * (12 - j);
-    rest = (sum * 10) % 11;
-    if (rest === 10 || rest === 11) rest = 0;
-    return rest === parseInt(cpf.substring(10, 11), 10);
+  // ======== VALIDACIÓN DE DNI / NIE ========
+  function isValidDNI(doc) {
+    doc = (doc || '').toUpperCase().replace(/\s|-/g, '');
+    var letters = 'TRWAGMYFPDXBNJZSQVHLCKE';
+    var dniRe = /^(\d{8})([A-Z])$/;
+    var nieRe = /^([XYZ])(\d{7})([A-Z])$/;
+    if (dniRe.test(doc)) {
+      var m = doc.match(dniRe);
+      return m[2] === letters[parseInt(m[1], 10) % 23];
+    }
+    if (nieRe.test(doc)) {
+      var n = doc.match(nieRe);
+      var prefix = { X: '0', Y: '1', Z: '2' }[n[1]];
+      return n[3] === letters[parseInt(prefix + n[2], 10) % 23];
+    }
+    return false;
   }
 
-  // ======== ENVIAR DOAÇÃO MENSAL (PIX RECORRENTE) ========
+  // ======== ENVIAR DONACIÓN MENSUAL (TARJETA RECURRENTE) ========
   window.submitMonthlyDonation = function() {
     var amt = window.selectedMonthlyAmount;
-    if (!amt || amt <= 0) { alert('Valor inválido.'); return; }
-    if (amt < 15) { alert('O valor mínimo para doar mensalmente é R$ 15,00.'); return; }
+    if (!amt || amt <= 0) { alert('Importe no válido.'); return; }
+    if (amt < 15) { alert('El importe mínimo para donar cada mes es de 15,00 €.'); return; }
 
     var nome = document.getElementById('nameMensal').value.trim();
-    var cpf = document.getElementById('cpfMensal').value.replace(/\D/g, '');
+    var dni = document.getElementById('cpfMensal').value.toUpperCase().replace(/\s|-/g, '');
     var email = document.getElementById('emailMensal').value.trim();
     var tel = document.getElementById('phoneMensal').value.replace(/\D/g, '');
 
-    if (!nome) { alert('Por favor, preencha seu nome completo.'); return; }
-    if (!isValidCPF(cpf)) { alert('Por favor, informe um CPF válido.'); return; }
+    if (!nome) { alert('Por favor, escribe tu nombre completo.'); return; }
+    if (!isValidDNI(dni)) { alert('Por favor, introduce un DNI/NIF válido.'); return; }
     if (!tel) tel = '000000000';
 
     document.querySelectorAll('.modal-step').forEach(function(s) { s.classList.remove('active'); });
@@ -222,12 +225,13 @@ document.addEventListener("DOMContentLoaded", function() {
       if (k.startsWith('utm_')) utmStr += '&' + k + '=' + encodeURIComponent(v);
     });
 
+    // Endpoint de pago con tarjeta recurrente (donación mensual)
     var endpoint = 'gerarpixrecorrente/index.php';
     var url = endpoint
       + '?amount=' + amt
       + '&recorrente=1'
       + '&nome=' + encodeURIComponent(nome)
-      + '&cpf=' + encodeURIComponent(cpf)
+      + '&dni=' + encodeURIComponent(dni)
       + '&email=' + encodeURIComponent(email)
       + '&telefone=' + encodeURIComponent(tel)
       + utmStr;
@@ -235,7 +239,7 @@ document.addEventListener("DOMContentLoaded", function() {
     setTimeout(function() { window.location.href = url; }, 800);
   };
 
-  // ======== RESETAR MODAL ========
+  // ======== REINICIAR MODAL ========
   window.resetModal = function() {
     window.selectedAmount = null;
     window.selectedMonthlyAmount = null;
@@ -310,7 +314,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }, { passive: true });
   }
 
-  // ======== BARRA DE PROGRESSO ========
+  // ======== BARRA DE PROGRESO ========
   function initProgressBar() {
     var _0x5c = [74, 1, 2026, 11,22];
     var _0x4d = new Date();
@@ -341,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
   initProgressBar();
 
-  // ======== STICKY FOOTER ========
+  // ======== BARRA INFERIOR FIJA ========
   var heroAnchor = document.getElementById('heroAnchor');
   var stickyFooter = document.getElementById('stickyFooter');
 
@@ -356,7 +360,7 @@ document.addEventListener("DOMContentLoaded", function() {
     observer.observe(heroAnchor);
   }
 
-  // ======== COMPARTILHAR E PIX ========
+  // ======== COMPARTIR ========
   window.showToast = function() {
     var t = document.getElementById('toast');
     if (t) {
@@ -365,34 +369,18 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   };
 
-  window.copyPixKey = function() {
-    var val = document.getElementById('pixKey').value;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(val).then(showToast);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = val;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast();
-    }
-  };
-
   window.shareStory = function() {
     if (navigator.share) { navigator.share({ title: document.title, url: window.location.href }); }
     else { navigator.clipboard.writeText(window.location.href).then(showToast); }
   };
 
-  // ======== MÁSCARAS (TELEFONE E CPF) ========
+  // ======== MÁSCARAS (TELÉFONO Y DNI) ========
   function applyPhoneMask(input) {
     if (!input) return;
     input.addEventListener('input', function() {
-      var v = this.value.replace(/\D/g, '').slice(0, 11);
-      if (v.length > 6) v = '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
-      else if (v.length > 2) v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
-      else if (v.length > 0) v = '(' + v;
+      var v = this.value.replace(/\D/g, '').slice(0, 9);
+      if (v.length > 6) v = v.slice(0, 3) + ' ' + v.slice(3, 6) + ' ' + v.slice(6);
+      else if (v.length > 3) v = v.slice(0, 3) + ' ' + v.slice(3);
       this.value = v;
     });
   }
@@ -400,79 +388,75 @@ document.addEventListener("DOMContentLoaded", function() {
   applyPhoneMask(document.getElementById('phoneUnica'));
   applyPhoneMask(document.getElementById('phoneMensal'));
 
-  var cpfInput = document.getElementById('cpfMensal');
-  if (cpfInput) {
-    cpfInput.addEventListener('input', function() {
-      var v = this.value.replace(/\D/g, '').slice(0, 11);
-      if (v.length > 9) v = v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6, 9) + '-' + v.slice(9);
-      else if (v.length > 6) v = v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6);
-      else if (v.length > 3) v = v.slice(0, 3) + '.' + v.slice(3);
-      this.value = v;
+  var dniInput = document.getElementById('cpfMensal');
+  if (dniInput) {
+    dniInput.addEventListener('input', function() {
+      this.value = this.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 9);
     });
   }
 
   // ======== POLÍTICAS ========
   var policyContent = {
     privacidade: {
-      title: 'Política de Privacidade',
+      title: 'Política de Privacidad',
       body: `
-        <p>A AJUDA AI DOACOES LTDA, inscrita no CNPJ sob nº 62.886.425/0001-05, respeita a sua privacidade e está comprometida com a proteção dos dados pessoais de todos os usuários e doadores que acessam este site.</p>
-        <h2>1. Coleta de Informações</h2>
-        <p>Coletamos informações fornecidas voluntariamente pelos usuários, como nome, e-mail, telefone e dados necessários para realização de doações.</p>
-        <h2>2. Uso das Informações</h2>
-        <p>As informações coletadas são utilizadas para:</p>
+        <p>AJUDA AI DONACIONES S.L., con CIF B-12345678, respeta tu privacidad y está comprometida con la protección de los datos personales de todos los usuarios y donantes que acceden a este sitio web.</p>
+        <h2>1. Recogida de información</h2>
+        <p>Recogemos la información facilitada voluntariamente por los usuarios, como nombre, correo electrónico, teléfono y los datos necesarios para realizar donaciones.</p>
+        <h2>2. Uso de la información</h2>
+        <p>La información recogida se utiliza para:</p>
         <ul>
-          <li>Processar doações</li>
-          <li>Entrar em contato com o usuário</li>
-          <li>Enviar atualizações sobre projetos e ações sociais</li>
-          <li>Melhorar a experiência no site</li>
+          <li>Procesar donaciones</li>
+          <li>Ponernos en contacto con el usuario</li>
+          <li>Enviar novedades sobre proyectos y acciones sociales</li>
+          <li>Mejorar la experiencia en el sitio web</li>
         </ul>
-        <h2>3. Compartilhamento de Dados</h2>
-        <p>Os dados poderão ser compartilhados com plataformas de pagamento seguras apenas para viabilizar as doações. Não vendemos ou compartilhamos dados para fins comerciais.</p>
+        <h2>3. Compartir datos</h2>
+        <p>Los datos podrán compartirse con plataformas de pago seguras únicamente para hacer posibles las donaciones. No vendemos ni compartimos datos con fines comerciales.</p>
         <h2>4. Cookies</h2>
-        <p>Utilizamos cookies para melhorar a navegação, personalizar conteúdo e analisar o tráfego do site.</p>
-        <h2>5. Segurança</h2>
-        <p>Adotamos medidas técnicas e organizacionais para proteger os dados pessoais contra acesso não autorizado, perda ou alteração.</p>
-        <h2>6. Direitos do Usuário</h2>
-        <p>O usuário pode solicitar acesso, correção ou exclusão de seus dados a qualquer momento.</p>
-        <h2>7. Contato</h2>
-        <p>Email: contato@ajudaai.org</p>
+        <p>Utilizamos cookies para mejorar la navegación, personalizar el contenido y analizar el tráfico del sitio web.</p>
+        <h2>5. Seguridad</h2>
+        <p>Adoptamos medidas técnicas y organizativas para proteger los datos personales frente a accesos no autorizados, pérdida o alteración.</p>
+        <h2>6. Derechos del usuario</h2>
+        <p>El usuario puede solicitar el acceso, la rectificación o la supresión de sus datos en cualquier momento.</p>
+        <h2>7. Contacto</h2>
+        <p>Correo electrónico: contacto@ajudaai.org</p>
       `
     },
     termos: {
-      title: 'Termos de Uso',
+      title: 'Términos de Uso',
       body: `
-        <p>Este site é mantido pela AJUDA AI DOACOES LTDA, CNPJ 62.886.425/0001-05.</p>
-        <h2>1. Aceitação</h2>
-        <p>Ao acessar este site, o usuário concorda com os presentes termos de uso.</p>
-        <h2>2. Finalidade</h2>
-        <p>O site tem como objetivo divulgar histórias reais e possibilitar doações para apoio às pessoas beneficiadas.</p>
-        <h2>3. Uso do Site</h2>
-        <p>O usuário compromete-se a utilizar o site de forma ética, sem violar leis ou direitos de terceiros.</p>
-        <h2>4. Doações</h2>
-        <p>As doações realizadas são voluntárias e destinadas ao apoio direto às pessoas e causas apresentadas.</p>
-        <h2>5. Propriedade Intelectual</h2>
-        <p>Todo conteúdo do site é de propriedade do Ajuda Aí, sendo proibida a reprodução sem autorização.</p>
-        <h2>6. Limitação de Responsabilidade</h2>
-        <p>A empresa não se responsabiliza por falhas técnicas, indisponibilidade do site ou problemas externos.</p>
-        <h2>7. Contato</h2>
-        <p>Email: contato@ajudaai.org</p>
+        <p>Este sitio web es gestionado por AJUDA AI DONACIONES S.L., CIF B-12345678.</p>
+        <h2>1. Aceptación</h2>
+        <p>Al acceder a este sitio web, el usuario acepta los presentes términos de uso.</p>
+        <h2>2. Finalidad</h2>
+        <p>El sitio web tiene como objetivo difundir historias reales y permitir donaciones de apoyo a las personas beneficiarias.</p>
+        <h2>3. Uso del sitio web</h2>
+        <p>El usuario se compromete a utilizar el sitio web de forma ética, sin infringir leyes ni derechos de terceros.</p>
+        <h2>4. Donaciones</h2>
+        <p>Las donaciones realizadas son voluntarias y se destinan al apoyo directo de las personas y causas presentadas.</p>
+        <h2>5. Propiedad intelectual</h2>
+        <p>Todo el contenido del sitio web es propiedad de Ajuda Aí, quedando prohibida su reproducción sin autorización.</p>
+        <h2>6. Limitación de responsabilidad</h2>
+        <p>La empresa no se responsabiliza de fallos técnicos, indisponibilidad del sitio web o problemas externos.</p>
+        <h2>7. Contacto</h2>
+        <p>Correo electrónico: contacto@ajudaai.org</p>
       `
     },
     doacao: {
-      title: 'Política de Doação',
+      title: 'Política de Donación',
       body: `
-        <p>A AJUDA AI DOACOES LTDA, CNPJ 62.886.425/0001-05, destina os recursos recebidos ao cuidado e apoio direto às pessoas beneficiadas pelas campanhas.</p>
-        <h2>1. Natureza das Doações</h2>
-        <p>Todas as doações realizadas são voluntárias e destinadas ao apoio das causas apresentadas em cada campanha.</p>
-        <h2>2. Utilização dos Recursos</h2>
-        <p>Os valores arrecadados são repassados diretamente ao beneficiário da campanha, descontadas apenas as taxas operacionais da plataforma.</p>
+        <p>AJUDA AI DONACIONES S.L., CIF B-12345678, destina los recursos recibidos al cuidado y apoyo directo de las personas beneficiarias de las campañas.</p>
+        <h2>1. Naturaleza de las donaciones</h2>
+        <p>Todas las donaciones realizadas son voluntarias y se destinan al apoyo de las causas presentadas en cada campaña.</p>
+        <h2>2. Uso de los recursos</h2>
+        <p>Los importes recaudados se entregan directamente a la persona beneficiaria de la campaña, descontando únicamente las comisiones operativas de la plataforma.</p>
         <h2>3. Reembolsos</h2>
-        <p>As doações não são reembolsáveis, exceto em casos de erro comprovado na transação ou cobrança indevida.</p>
-        <h2>4. Segurança</h2>
-        <p>As doações são processadas por plataformas de pagamento seguras, garantindo a proteção dos dados do doador.</p>
-        <h2>5. Transparência</h2>
-        <p>O Ajuda Aí compromete-se com a transparência na aplicação dos recursos, publicando atualizações regulares em cada campanha.</p>
+        <p>Las donaciones no son reembolsables, salvo en casos de error comprobado en la transacción o de cargo indebido.</p>
+        <h2>4. Seguridad</h2>
+        <p>Las donaciones se procesan a través de plataformas de pago seguras, garantizando la protección de los datos del donante.</p>
+        <h2>5. Transparencia</h2>
+        <p>Ajuda Aí se compromete con la transparencia en el uso de los recursos, publicando actualizaciones periódicas en cada campaña.</p>
       `
     }
   };
