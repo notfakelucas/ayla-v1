@@ -145,11 +145,21 @@ document.addEventListener("DOMContentLoaded", function() {
     inp.disabled = cb.checked;
   };
 
+  window.updateUnicaChip = function() {
+    var cb = document.getElementById('turbineCheck');
+    var base = window.selectedAmount || 0;
+    if (base <= 0) return;
+    var total = base + (cb && cb.checked ? 4.99 : 0);
+    var chip = document.getElementById('chipUnica');
+    if (chip) chip.textContent = total.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+  };
+
   window.toggleTurbine = function(event) {
     var cb = document.getElementById('turbineCheck');
     var card = document.getElementById('turbineCard');
     if (event.target !== cb) cb.checked = !cb.checked;
     card.classList.toggle('checked', cb.checked);
+    updateUnicaChip();
   };
 
   // ======== ENVIAR DONACIÓN ÚNICA ========
@@ -289,6 +299,13 @@ document.addEventListener("DOMContentLoaded", function() {
   window.closeDrawer = function() { if (drawer) drawer.classList.remove('open'); if (drawerOverlay) drawerOverlay.classList.remove('open'); document.body.style.overflow = ''; };
   if (drawer) { drawer.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeDrawer); }); }
 
+  // ======== ACCESIBILIDAD: activar divs-botón con teclado ========
+  document.querySelectorAll('.menu-btn, .drawer-close').forEach(function(el) {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
   // ======== FAQ ========
   window.toggleFaq = function(btn) {
     var item = btn.parentElement;
@@ -296,23 +313,6 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.faq-item.open').forEach(function(i) { i.classList.remove('open'); });
     if (!wasOpen) item.classList.add('open');
   };
-
-  // ======== SLIDER ========
-  var track = document.getElementById('fotoTrack');
-  var dots = document.querySelectorAll('.dot');
-
-  window.moveSlider = function(direction) {
-    if (!track) return;
-    var scrollAmount = track.clientWidth * 0.85;
-    track.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
-  };
-
-  if (track && dots.length) {
-    track.addEventListener('scroll', function() {
-      var idx = Math.round(track.scrollLeft / (track.scrollWidth / dots.length));
-      dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
-    }, { passive: true });
-  }
 
   // ======== BARRA DE PROGRESO ========
   function initProgressBar() {

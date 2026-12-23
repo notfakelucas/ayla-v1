@@ -361,7 +361,7 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="menu-btn" onclick="openDrawer()" aria-label="Menú">
+    <div class="menu-btn" onclick="openDrawer()" role="button" tabindex="0" aria-label="Menú">
       <span></span><span></span><span></span>
     </div>
     <div class="header-logo">
@@ -377,14 +377,13 @@
 <div class="drawer" id="drawer">
   <div class="drawer-head">
     <img src="imagens/logosemfundo.png" alt="Ajuda Aí" style="height:28px;width:auto;object-fit:contain;">
-    <div class="drawer-close" onclick="closeDrawer()">
+    <div class="drawer-close" onclick="closeDrawer()" role="button" tabindex="0" aria-label="Cerrar">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </div>
   </div>
   <nav class="drawer-nav">
     <a href="#story"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>La historia</a>
-    <a href="#fotos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Fotos</a>
-    <a href="#impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Impacto de la donación</a>
+    <a href="#donors"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Impacto de la donación</a>
     <a href="#tarjeta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Pago con tarjeta</a>
     <a href="#faq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>Preguntas frecuentes</a>
   </nav>
@@ -463,7 +462,7 @@
         <div class="section-label-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
         <h2>La lucha por la vida de Ayla</h2>
       </div>
-      <img src="imagens/hero-ayla.webp" alt="Ayla" class="story-img">
+      <img src="imagens/hero-ayla.webp" alt="Ayla" class="story-img" loading="lazy" decoding="async">
       <div class="story-text">
         <p>Mi hija <strong>Ayla tiene parálisis cerebral de grado 5</strong> y depende directamente de máquinas para seguir con vida.</p>
         <p>Si se corta la luz durante <strong>apenas 6 minutos</strong>, mi hija sufre una parada cardíaca. Vivo con ese miedo desgarrador cada día y cada noche.</p>
@@ -850,56 +849,6 @@
 </div>
 
 <script src="script.js?v=20261217b" defer></script>
-
-<script>
-  window.addEventListener('DOMContentLoaded', function () {
-    // Abre el modal directamente en la pestaña elegida ('unica' o 'mensal')
-    window.openModalTab = function (tab) {
-      if (typeof openModal === 'function') {
-        openModal();
-      } else {
-        var modal = document.getElementById('donationModal');
-        if (modal) modal.classList.add('open', 'active');
-      }
-      if (typeof switchDonationTab === 'function') {
-        switchDonationTab(tab);
-      } else {
-        var isMensal = tab === 'mensal';
-        var tabUnica = document.getElementById('tabUnicaBtn');
-        var tabMensal = document.getElementById('tabMensalBtn');
-        var paneUnica = document.getElementById('paneUnica');
-        var paneMensal = document.getElementById('paneMensal');
-        if (tabUnica) { tabUnica.classList.toggle('active', !isMensal); tabUnica.setAttribute('aria-selected', String(!isMensal)); }
-        if (tabMensal) { tabMensal.classList.toggle('active', isMensal); tabMensal.setAttribute('aria-selected', String(isMensal)); }
-        if (paneUnica) paneUnica.classList.toggle('active', !isMensal);
-        if (paneMensal) paneMensal.classList.toggle('active', isMensal);
-      }
-    };
-
-    // Avanza del Paso 1 directo al Paso 2 (Única o Mensual), sin pop-up de upsell
-    window.goStep2Direct = function () {
-      var isMensal = document.getElementById('tabMensalBtn') && document.getElementById('tabMensalBtn').classList.contains('active');
-
-      // Si la función continueOneTimeFromUpsell existe en script.js (página 1), la usamos en la pestaña única para saltar el upsell
-      if (!isMensal && typeof continueOneTimeFromUpsell === 'function') {
-        var customInput = document.getElementById('customAmt');
-        var customVal = customInput && customInput.value ? parseFloat(customInput.value) : 0;
-        var activeBtn = document.querySelector('#paneUnica .val-btn.selected, #paneUnica .val-btn.active');
-        if (!activeBtn && (!customVal || customVal < 10)) {
-          alert('Por favor, selecciona o escribe un importe a partir de 15 €.');
-          return;
-        }
-        continueOneTimeFromUpsell();
-        return;
-      }
-
-      // En la pestaña mensual o cuando script.js no tiene upsell, usa goStep2() normalmente
-      if (typeof goStep2 === 'function') {
-        goStep2();
-      }
-    };
-  });
-</script>
 
 </body>
 </html>
